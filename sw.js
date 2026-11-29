@@ -1,8 +1,9 @@
-const CACHE = "masari-v9";
-const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
+const CACHE = "masari-v13";
+const SHELL = ["./", "index.html", "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  // كل ملف يُخزَّن على حدة، فلا يفشل التثبيت كله إذا تأخر رفع ملف واحد
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))));
   self.skipWaiting();
 });
 
@@ -20,8 +21,10 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(e.request)
       .then((r) => {
-        const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        if (r.ok) {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
         return r;
       })
       .catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
