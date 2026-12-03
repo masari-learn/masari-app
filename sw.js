@@ -1,5 +1,5 @@
-const CACHE = "masari-v13";
-const SHELL = ["./", "index.html", "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const CACHE = "masari-v15";
+const SHELL = ["./", "index.html", "privacy.html", "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
   // كل ملف يُخزَّن على حدة، فلا يفشل التثبيت كله إذا تأخر رفع ملف واحد
